@@ -1,6 +1,6 @@
 {
   "name": "@feelanet/create-xpilot-prism-app",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sets up and updates the Xpilot Prism application template in a repository.",
   "license": "SEE LICENSE IN LICENSE",
   "author": "Feelanet",

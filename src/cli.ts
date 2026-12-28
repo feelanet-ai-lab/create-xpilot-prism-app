@@ -2,6 +2,7 @@
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { init } from "./command/init.command";
+import { status } from "./command/status.command";
 import { update } from "./command/update.command";
 import { TEMPLATE_CHANNELS } from "./constant/template.constant";
 import { TemplateChannel } from "./types/template.type";
@@ -9,6 +10,9 @@ import { TemplateChannel } from "./types/template.type";
 const USAGE = `Usage:
   create-xpilot-prism-app init [directory] [--channel <alpha|beta|stable>]
       Add the Xpilot Prism application template to a folder (default: current folder, stable channel).
+
+  create-xpilot-prism-app status [--channel <alpha|beta|stable>]
+      Show the template version of the current folder and the latest release. Changes nothing.
 
   create-xpilot-prism-app update [--channel <alpha|beta|stable>]
       Bring the template in the current folder to the latest release, keeping your changes.
@@ -43,6 +47,10 @@ function main(argv: string[]): number {
 
   if (command === "init") {
     console.log(init(resolve(directory ?? "."), values.channel ?? "stable"));
+    return 0;
+  }
+  if (command === "status") {
+    console.log(status(process.cwd(), values.channel));
     return 0;
   }
   if (command === "update") {

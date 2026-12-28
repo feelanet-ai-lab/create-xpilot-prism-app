@@ -25,11 +25,6 @@ export function update(
   channel: TemplateChannel | undefined,
 ): UpdateResult {
   const currentVersion = readTemplateVersion(directory);
-  if (!currentVersion) {
-    throw new Error(
-      "xpilot-prism.yaml with xpilotPrismAppTemplateVersion was not found. Run this at the repository root.",
-    );
-  }
   assertCleanWorkTree(directory);
 
   const nextTag = findLatestTag(channel ?? channelOfVersion(currentVersion));

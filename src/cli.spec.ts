@@ -11,6 +11,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { init } from "./command/init.command";
+import { status } from "./command/status.command";
 import { update } from "./command/update.command";
 import { TEMPLATE_REPOSITORY_ENV } from "./constant/template.constant";
 import { latestTagOf } from "./utils/template-version.util";
@@ -71,6 +72,7 @@ beforeAll(() => {
     "app/clash.ts": "value = 1\n",
     "app/old/gone.ts": "old\n",
     "pnpm-lock.yaml": "lock 1\n",
+    "uv.lock": "lock 1\n",
   });
   release("0.1.0", { "app/untouched.ts": "stable\n" });
   release("0.2.0-alpha", {
@@ -80,6 +82,7 @@ beforeAll(() => {
     "app/old/gone.ts": null,
     "app/new.ts": "new\n",
     "pnpm-lock.yaml": "lock 2\n",
+    "uv.lock": "lock 2\n",
   });
   process.env[TEMPLATE_REPOSITORY_ENV] = pathToFileURL(remote).href;
 });
@@ -135,8 +138,14 @@ it("update 는 템플릿의 변경만 적용하고 직접 고친 내용은 남�
   write(work, "app/clash.ts", "value = 3\n");
   write(work, "app/mine.ts", "mine\n");
   write(work, "pnpm-lock.yaml", "lock mine\n");
+  write(work, "uv.lock", "lock mine\n");
   run(work, "add", "-A");
   run(work, "commit", "-q", "-m", "my changes");
+
+  expect(status(work, undefined)).toBe(
+    "Current version: 0.1.0-alpha\nLatest version:  0.2.0-alpha (alpha channel)\nA different release is available. Run `update` to apply it.",
+  );
+  expect(status(work, "stable")).toContain("0.1.0 (stable channel)");
 
   const result = update(work, undefined);
 
@@ -157,8 +166,12 @@ it("update 는 템플릿의 변경만 적용하고 직접 고친 내용은 남�
     "value = 2\n>>>>>>> template (new)",
   );
   expect(read(work, "pnpm-lock.yaml")).toBe("lock mine\n");
+  expect(read(work, "uv.lock")).toBe("lock mine\n");
   expect(result.hasConflict).toBe(true);
   expect(result.message).toContain("CONFLICT");
+
+  // 커밋하지 않은 변경이 있어도 버전은 볼 수 있다.
+  expect(status(work, undefined)).toContain("Already up to date.");
 
   // 커밋하지 않은 변경이 있으면(방금 한 update 의 결과) 다시 돌리지 않는다.
   expect(() => update(work, undefined)).toThrow(/Commit or stash/);

@@ -4,6 +4,14 @@ Sets up and updates the Xpilot Prism application template in a repository.
 
 Requires Node.js 24 or later and `git`.
 
+## Check for a new version
+
+```bash
+pnpm dlx @feelanet/create-xpilot-prism-app status
+```
+
+Run at the root of the repository. Shows the template version the repository is on and the latest release of its channel. Changes nothing.
+
 ## Update the template
 
 Run at the root of a repository that already has the template (it contains `xpilot-prism.yaml`), with a clean work tree:
@@ -19,7 +27,7 @@ The command compares the template release the repository came from with the late
 - Lock files and binary files changed on both sides are left as they are and listed in the output.
 - `xpilot-prism.yaml` keeps your values; only `xpilotPrismAppTemplateVersion` is set to the new version.
 
-Nothing is committed. Afterwards resolve any conflicts, reinstall dependencies (`pnpm install`), run the checks and commit. To undo, run `git checkout . && git clean -fd`.
+Nothing is committed. Afterwards resolve any conflicts, reinstall dependencies (`pnpm install`, or `uv sync --all-packages` in a Python folder), run the checks and commit. To undo, run `git checkout . && git clean -fd`.
 
 The exit code is `1` when conflicts remain, `0` otherwise.
 

@@ -21,4 +21,5 @@ export const LOCK_FILE_NAMES = [
   "pnpm-lock.yaml",
   "package-lock.json",
   "yarn.lock",
+  "uv.lock",
 ];

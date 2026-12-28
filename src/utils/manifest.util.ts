@@ -14,14 +14,19 @@ export function hasManifest(directory: string): boolean {
   return existsSync(join(directory, MANIFEST_FILE));
 }
 
-/** 표식 파일에 적힌 템플릿 버전. 파일이나 키가 없으면 undefined. */
-export function readTemplateVersion(directory: string): string | undefined {
-  if (!hasManifest(directory)) {
-    return undefined;
+/** 표식 파일에 적힌 템플릿 버전. 파일이나 키가 없으면 던진다. */
+export function readTemplateVersion(directory: string): string {
+  const version = hasManifest(directory)
+    ? VERSION_LINE.exec(
+        readFileSync(join(directory, MANIFEST_FILE), "utf8"),
+      )?.[1]
+    : undefined;
+  if (!version) {
+    throw new Error(
+      `${MANIFEST_FILE} with ${MANIFEST_VERSION_KEY} was not found. Run this at the repository root.`,
+    );
   }
-  return VERSION_LINE.exec(
-    readFileSync(join(directory, MANIFEST_FILE), "utf8"),
-  )?.[1];
+  return version;
 }
 
 /**
