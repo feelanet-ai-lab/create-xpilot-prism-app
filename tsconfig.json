@@ -1,0 +1,17 @@
+{
+  // 편집기 · 타입 검사 · lint · 테스트가 함께 읽는 설정이다. spec 파일까지 품는다.
+  // 패키지에 싣는 결과물은 tsconfig.build.json 이 만든다.
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "target": "ES2023",
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "skipLibCheck": true,
+    "strict": true,
+    "types": ["vitest/globals", "node"]
+  },
+  "include": ["src/**/*.ts"]
+}

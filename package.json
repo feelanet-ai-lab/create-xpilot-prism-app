@@ -1,0 +1,44 @@
+{
+  "name": "@feelanet/create-xpilot-prism-app",
+  "version": "0.1.0",
+  "description": "Sets up and updates the Xpilot Prism application template in a repository.",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Feelanet",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/feelanet-ai-lab/create-xpilot-prism-app.git"
+  },
+  "keywords": [
+    "xpilot",
+    "prism",
+    "template"
+  ],
+  "bin": {
+    "create-xpilot-prism-app": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "oxlint --type-aware src",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "test": "vitest run",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "oxlint": "^1.58.0",
+    "oxlint-tsgolint": "^7.0.2001",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.2",
+    "vitest": "^4.1.2"
+  }
+}
