@@ -31,12 +31,12 @@ Nothing is committed. Afterwards resolve any conflicts, reinstall dependencies (
 
 The exit code is `1` when conflicts remain, `0` otherwise.
 
-The release channel follows the current version (`0.1.0-alpha` stays on `alpha`). Pass `--channel alpha|beta|stable` to switch.
+The release channel follows the current version (`0.1.0-beta-<build>` stays on `beta`; the former `alpha` releases continue on `beta`). Pass `--channel beta|stable` to switch.
 
 ## Add the template to a folder
 
 ```bash
-pnpm dlx @feelanet/create-xpilot-prism-app init [directory] [--channel alpha|beta|stable]
+pnpm dlx @feelanet/create-xpilot-prism-app init [directory] [--channel beta|stable]
 ```
 
 Adds the latest release (default channel: `stable`) and never overwrites existing files. A repository connected through Xpilot Prism already receives the template when it is connected, so this is only for folders set up by hand.

@@ -75,7 +75,7 @@ beforeAll(() => {
     "uv.lock": "lock 1\n",
   });
   release("0.1.0", { "app/untouched.ts": "stable\n" });
-  release("0.2.0-alpha", {
+  release("0.2.0-beta-16129", {
     "app/untouched.ts": "two\n",
     "app/edited.ts": "line 1\nline 2\nline 3\nline 4\nline 5 from template\n",
     "app/clash.ts": "value = 2\n",
@@ -93,15 +93,16 @@ afterAll(() => {
 
 it("채널마다 가장 높은 버전의 태그를 고른다", () => {
   const tags = [
-    "v0.9.0-alpha",
-    "v0.10.0-alpha",
+    "v0.11.0-alpha",
+    "v0.9.0-beta-20000",
+    "v0.10.0-beta-9999",
+    "v0.10.0-beta-16129",
+    "v0.10.0-beta",
     "v0.2.0",
-    "v0.3.0-beta",
     "latest",
   ];
 
-  expect(latestTagOf(tags, "alpha")).toBe("v0.10.0-alpha");
-  expect(latestTagOf(tags, "beta")).toBe("v0.3.0-beta");
+  expect(latestTagOf(tags, "beta")).toBe("v0.10.0-beta-16129");
   expect(latestTagOf(tags, "stable")).toBe("v0.2.0");
   expect(latestTagOf(["v0.1.0"], "beta")).toBeUndefined();
 });
@@ -143,15 +144,15 @@ it("update 는 템플릿의 변경만 적용하고 직접 고친 내용은 남�
   run(work, "commit", "-q", "-m", "my changes");
 
   expect(status(work, undefined)).toBe(
-    "Current version: 0.1.0-alpha\nLatest version:  0.2.0-alpha (alpha channel)\nA different release is available. Run `update` to apply it.",
+    "Current version: 0.1.0-alpha\nLatest version:  0.2.0-beta-16129 (beta channel)\nA different release is available. Run `update` to apply it.",
   );
   expect(status(work, "stable")).toContain("0.1.0 (stable channel)");
 
   const result = update(work, undefined);
 
-  // 지금 버전의 채널(alpha)을 따라 0.2.0-alpha 로 간다 — stable 의 0.1.0 이 아니다.
+  // 없어진 alpha 는 beta 로 이어져 0.2.0-beta-16129 로 간다 — stable 의 0.1.0 이 아니다.
   expect(read(work, "xpilot-prism.yaml")).toBe(
-    "xpilotPrismAppId: app-1\nxpilotPrismAppTemplateVersion: 0.2.0-alpha\n",
+    "xpilotPrismAppId: app-1\nxpilotPrismAppTemplateVersion: 0.2.0-beta-16129\n",
   );
   expect(read(work, "app/untouched.ts")).toBe("two\n");
   expect(read(work, "app/new.ts")).toBe("new\n");
@@ -179,7 +180,7 @@ it("update 는 템플릿의 변경만 적용하고 직접 고친 내용은 남�
   run(work, "add", "-A");
   run(work, "commit", "-q", "-m", "update");
   expect(update(work, undefined)).toEqual({
-    message: "Already up to date (0.2.0-alpha).",
+    message: "Already up to date (0.2.0-beta-16129).",
     hasConflict: false,
   });
 });
