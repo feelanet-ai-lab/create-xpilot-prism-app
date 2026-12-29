@@ -1,0 +1,92 @@
+# @feelanet/create-xpilot-prism-app 검증 · npm 게시
+#
+# npm 토큰을 두지 않는다. npm 의 Trusted Publisher 가 이 레포지토리의 이 파일(publish.yml)에서 온 요청만 받는다.
+# 파일 이름을 바꾸면 npmjs.com 의 Trusted Publisher 설정도 다시 만들어야 한다.
+#
+# 브랜치마다 게시하는 버전 (package.json 의 version 이 0.1.0 일 때)
+#   alpha → 0.1.0-alpha   npm 태그 alpha
+#   beta  → 0.1.0-beta    npm 태그 beta
+#   main  → 0.1.0         npm 태그 latest
+#
+# 브랜치마다 version 하나에 한 번만 나간다. 새로 내려면 version 을 올린다. 그대로면 검증만 한다.
+
+name: Publish
+
+on:
+  push:
+    branches: [alpha, beta, main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      publish: ${{ steps.version.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24.22.1"
+          package-manager-cache: false
+
+      # 잠금 파일이 pnpm 의 것이라 설치만 pnpm 으로 한다.
+      - run: npx --yes pnpm@12.21.0 install --frozen-lockfile
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+      # 정식 버전이 이미 나갔으면 alpha · beta 도 게시하지 않는다. 0.1.0-alpha 는 0.1.0 보다 낮은 버전이라 뒤늦게 나가면 안 된다.
+      - name: Resolve version
+        id: version
+        run: |
+          NAME="$(node -p "require('./package.json').name")"
+          RELEASE="$(node -p "require('./package.json').version")"
+          VERSION="$RELEASE"
+          TAG=latest
+          if [ "$GITHUB_REF_NAME" != "main" ]; then
+            VERSION="$RELEASE-$GITHUB_REF_NAME"
+            TAG="$GITHUB_REF_NAME"
+            npm pkg set version="$VERSION"
+          fi
+
+          PUBLISH=true
+          for PUBLISHED in "$VERSION" "$RELEASE"; do
+            if [ -n "$(npm view "$NAME@$PUBLISHED" version 2>/dev/null)" ]; then
+              echo "::warning::$NAME@$PUBLISHED is already published. Raise the version in package.json to publish again."
+              PUBLISH=false
+              break
+            fi
+          done
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "publish=$PUBLISH" >> "$GITHUB_OUTPUT"
+
+      # prepack 이 빌드를 먼저 돌린다.
+      - run: npm pack
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: "*.tgz"
+          if-no-files-found: error
+
+  # 묶는 일과 나눈 것은 의존성의 코드가 도는 작업에 게시 권한(id-token)을 주지 않기 위해서다.
+  publish:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      # Trusted Publishing 은 npm 11.5.1 부터다. 러너에 깔린 판에 기대지 않는다.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24.22.1"
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+      - run: npm publish ./*.tgz --access public --tag "$NPM_TAG"
+        env:
+          NPM_TAG: ${{ needs.build.outputs.tag }}

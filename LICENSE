@@ -1,0 +1,61 @@
+Xpilot Prism Library — Proprietary Software License
+
+Copyright (c) 2026 Feelanet. All rights reserved.
+
+This software, including its compiled code, type declarations and
+documentation (the "Software"), is the proprietary property of Feelanet
+("Licensor"). The Software is licensed, not sold. It is not open source.
+Its availability on a public package registry does not grant any right
+beyond those stated in this license.
+
+1. License grant
+
+   Subject to this license, Licensor grants you a limited, non-exclusive,
+   non-transferable, non-sublicensable and revocable license to install and
+   run the Software, in unmodified form, solely as a dependency of
+   applications that connect to Xpilot Prism under a valid agreement with
+   Licensor.
+
+2. Restrictions
+
+   You must not, and must not permit anyone else to:
+
+   (a) copy or redistribute the Software, except as required by the use
+       permitted in section 1 (for example, installing it with a package
+       manager or including it in the deployment of such an application);
+   (b) modify, adapt or translate the Software, or create derivative works
+       of it;
+   (c) reverse engineer, decompile or disassemble the Software, except to
+       the extent that applicable law expressly permits it despite this
+       restriction;
+   (d) sell, rent, lease, sublicense or otherwise make the Software
+       available to a third party;
+   (e) remove or alter any copyright or proprietary notice;
+   (f) use the Software for any purpose other than the use permitted in
+       section 1, including to build a product or service that competes
+       with Xpilot Prism.
+
+3. Ownership
+
+   Licensor keeps all right, title and interest in the Software, including
+   all intellectual property rights. No right is granted except as expressly
+   stated in this license.
+
+4. Termination
+
+   This license ends automatically if you breach it, or when your agreement
+   with Licensor for Xpilot Prism ends. When it ends, you must stop using
+   the Software and delete every copy in your possession.
+
+5. No warranty
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE AND NON-INFRINGEMENT, EXCEPT AS A SEPARATE WRITTEN
+   AGREEMENT WITH LICENSOR STATES OTHERWISE.
+
+6. Limitation of liability
+
+   TO THE EXTENT PERMITTED BY LAW, LICENSOR IS NOT LIABLE FOR ANY CLAIM,
+   DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE, EXCEPT AS
+   A SEPARATE WRITTEN AGREEMENT WITH LICENSOR STATES OTHERWISE.
