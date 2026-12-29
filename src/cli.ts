@@ -8,13 +8,13 @@ import { TEMPLATE_CHANNELS } from "./constant/template.constant";
 import { TemplateChannel } from "./types/template.type";
 
 const USAGE = `Usage:
-  create-xpilot-prism-app init [directory] [--channel <alpha|beta|stable>]
+  create-xpilot-prism-app init [directory] [--channel <beta|stable>]
       Add the Xpilot Prism application template to a folder (default: current folder, stable channel).
 
-  create-xpilot-prism-app status [--channel <alpha|beta|stable>]
+  create-xpilot-prism-app status [--channel <beta|stable>]
       Show the template version of the current folder and the latest release. Changes nothing.
 
-  create-xpilot-prism-app update [--channel <alpha|beta|stable>]
+  create-xpilot-prism-app update [--channel <beta|stable>]
       Bring the template in the current folder to the latest release, keeping your changes.
       Run at the repository root with a clean work tree. Without --channel, the channel of the current version is used.
       Exits with 1 when conflicts need to be resolved.`;

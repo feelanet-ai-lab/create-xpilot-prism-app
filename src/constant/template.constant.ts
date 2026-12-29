@@ -11,8 +11,8 @@ export const MANIFEST_FILE = "xpilot-prism.yaml";
 /** 표식 파일에서 템플릿 버전을 적는 키. 릴리스 태그는 이 값 앞에 "v" 를 붙인 것이다. */
 export const MANIFEST_VERSION_KEY = "xpilotPrismAppTemplateVersion";
 
-/** 릴리스 채널. 태그 끝이 채널을 말한다: v0.1.0-alpha · v0.1.0-beta · v0.1.0(stable). */
-export const TEMPLATE_CHANNELS = ["alpha", "beta", "stable"] as const;
+/** 릴리스 채널. 태그 끝이 채널을 말한다: v0.1.0-beta-<buildId> · v0.1.0(stable). */
+export const TEMPLATE_CHANNELS = ["beta", "stable"] as const;
 
 /**
  * 병합하지 않는 잠금 파일. 양쪽에서 모두 바뀌면 줄 단위 병합이 뜻 없는 결과를 만든다 — 그대로 두고 다시 설치하라고 알린다.
