@@ -18,7 +18,7 @@ export type UpdateResult = { message: string; hasConflict: boolean };
  * 폴더의 템플릿을 그 채널의 최신 릴리스로 올린다. 지금 버전과 새 버전의 차이만 적용하므로 직접 고친 내용은 남는다.
  * 커밋하지 않는다 — 결과를 보고 충돌을 푼 뒤 사람이(또는 에이전트가) 커밋한다.
  *
- * 채널을 주지 않으면 지금 버전의 채널을 따른다(0.1.0-beta-<buildId> → beta).
+ * 채널을 주지 않으면 지금 버전의 채널을 따른다(0.1.0-beta-<count> → beta).
  */
 export function update(
   directory: string,

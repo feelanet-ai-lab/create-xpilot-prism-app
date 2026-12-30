@@ -4,7 +4,7 @@
 # 파일 이름을 바꾸면 npmjs.com 의 Trusted Publisher 설정도 다시 만들어야 한다.
 #
 # 브랜치마다 게시하는 버전. package.json 의 version 을 그대로 게시한다.
-#   beta → 0.1.0-beta-<buildId>   npm 태그 beta     (-beta-<buildId> 는 이 레포지토리에 올리는 쪽이 붙여 둔다)
+#   beta → 0.1.0-beta-<count>   npm 태그 beta     (-beta-<count> 는 이 레포지토리에 올리는 쪽이 붙여 둔다)
 #   main → 0.1.0                  npm 태그 latest
 #
 # 정식은 version 하나에 한 번만 나간다. 정식이 나간 뒤 새로 내려면 version 을 올린다. 그대로면 검증만 한다.
@@ -37,7 +37,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
 
-      # 정식 버전이 이미 나갔으면 beta 도 게시하지 않는다. 0.1.0-beta-<buildId> 는 0.1.0 보다 낮은 버전이라 뒤늦게 나가면 안 된다.
+      # 정식 버전이 이미 나갔으면 beta 도 게시하지 않는다. 0.1.0-beta-<count> 는 0.1.0 보다 낮은 버전이라 뒤늦게 나가면 안 된다.
       - name: Resolve version
         id: version
         run: |

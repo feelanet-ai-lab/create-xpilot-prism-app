@@ -11,7 +11,7 @@ export const MANIFEST_FILE = "xpilot-prism.yaml";
 /** 표식 파일에서 템플릿 버전을 적는 키. 릴리스 태그는 이 값 앞에 "v" 를 붙인 것이다. */
 export const MANIFEST_VERSION_KEY = "xpilotPrismAppTemplateVersion";
 
-/** 릴리스 채널. 태그 끝이 채널을 말한다: v0.1.0-beta-<buildId> · v0.1.0(stable). */
+/** 릴리스 채널. 태그 끝이 채널을 말한다: v0.1.0-beta-<count> · v0.1.0(stable). */
 export const TEMPLATE_CHANNELS = ["beta", "stable"] as const;
 
 /**
